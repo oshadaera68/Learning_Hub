@@ -1,0 +1,521 @@
+
+---
+const {
+  title = "Dashboard",
+  pageTitle = "Welcome to Lesson Hub",
+  activePage = "dashboard"
+} = Astro.props;
+
+const navigation = [
+  { label: "Dashboard", href: "/", key: "dashboard", icon: "⌂" },
+  { label: "Formal Methods", href: "/modules/formal-methods/", key: "formal-methods", icon: "∑" },
+  { label: "Concurrent Programming", href: "/modules/concurrent-programming/", key: "concurrent-programming", icon: "⌘" },
+  { label: "Cyber Security", href: "/modules/cyber-security/", key: "cyber-security", icon: "⌁" },
+  { label: "Operations Research", href: "/modules/oro/", key: "oro", icon: "↗" }
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lesson Hub - University Learning Platform" />
+  <meta name="theme-color" content="#f6f8fc" />
+
+  <title>{title} | Lesson Hub</title>
+
+  <script is:inline>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("lesson-hub-theme");
+        document.documentElement.dataset.theme =
+          savedTheme === "dark" ? "dark" : "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <a href="/" class="brand">
+        <span class="brand-icon">L</span>
+        <span>Lesson<span class="brand-light">Hub.</span></span>
+      </a>
+
+      <div class="sidebar-label">LEARNING SPACE</div>
+
+      <nav class="navigation">
+        {navigation.map((item) => (
+          <a
+            href={item.href}
+            class:list={["nav-item", { active: activePage === item.key }]}
+          >
+            <span class="nav-icon">{item.icon}</span>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="sidebar-label second-label">DISCOVER</div>
+
+      <nav class="navigation">
+        <a href="/#resources" class="nav-item">
+          <span class="nav-icon">▤</span>
+          Learning Resources
+        </a>
+
+        <a href="/#about" class="nav-item">
+          <span class="nav-icon">ⓘ</span>
+          About Lesson Hub
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Your learning journey</strong>
+          <p>
+            Explore your subjects and build your knowledge
+            one topic at a time.
+          </p>
+        </div>
+
+        <div class="sidebar-footer">
+          LEARN · UNDERSTAND · GROW
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <header class="topbar">
+
+        <div>
+          <div class="breadcrumb">
+            Learning Space / <strong>{title}</strong>
+          </div>
+
+          <h2>{pageTitle}</h2>
+        </div>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Switch to dark mode"
+        >
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeText">Dark mode</span>
+        </button>
+
+      </header>
+
+      <!-- EACH PAGE'S CONTENT APPEARS HERE -->
+      <div class="page-content">
+        <slot />
+      </div>
+
+      <footer class="footer">
+        <a href="/" class="footer-brand">
+          Lesson<span>Hub.</span>
+        </a>
+
+        <p>Learn. Understand. Grow.</p>
+
+        <span>© 2026 Lesson Hub. All rights reserved.</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- THEME SWITCHER -->
+  <script is:inline>
+    (() => {
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+
+      if (!themeToggle || !themeIcon || !themeText) return;
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+
+        const darkMode = theme === "dark";
+
+        themeIcon.textContent = darkMode ? "☀" : "☾";
+        themeText.textContent = darkMode ? "Light mode" : "Dark mode";
+
+        themeToggle.setAttribute(
+          "aria-label",
+          darkMode ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        document.querySelector('meta[name="theme-color"]')
+          ?.setAttribute(
+            "content",
+            darkMode ? "#0b1220" : "#f6f8fc"
+          );
+      }
+
+      let savedTheme = "light";
+
+      try {
+        savedTheme =
+          localStorage.getItem("lesson-hub-theme") === "dark"
+            ? "dark"
+            : "light";
+      } catch {
+        savedTheme = "light";
+      }
+
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const currentTheme =
+          document.documentElement.dataset.theme;
+
+        const newTheme =
+          currentTheme === "dark" ? "light" : "dark";
+
+        try {
+          localStorage.setItem("lesson-hub-theme", newTheme);
+        } catch {
+          // Theme still works for the current page.
+        }
+
+        applyTheme(newTheme);
+      });
+    })();
+  </script>
+
+</body>
+
+<style>
+  :root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #18243b;
+    background: #f6f8fc;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f6f8fc;
+    color: #18243b;
+    transition: background .25s, color .25s;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .dashboard {
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+
+  .sidebar {
+    width: 250px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: #111c35;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    margin: 0 0 55px 8px;
+  }
+
+  .brand-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #6684ff, #9c70fa);
+    color: white;
+  }
+
+  .brand-light,
+  .footer-brand span {
+    color: #93a9ff;
+  }
+
+  .sidebar-label {
+    color: #8290ad;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin: 0 0 15px 10px;
+  }
+
+  .second-label {
+    margin-top: 35px;
+  }
+
+  .navigation {
+    display: grid;
+    gap: 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    color: #aebbd1;
+    border-radius: 9px;
+    font-size: 12px;
+    transition: .2s;
+  }
+
+  .nav-icon {
+    font-size: 19px;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .nav-item:hover,
+  .nav-item.active {
+    color: white;
+    background: #26375d;
+  }
+
+  .nav-item.active {
+    box-shadow: inset 3px 0 #8296ff;
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+  }
+
+  .help-card {
+    background: #202e50;
+    border: 1px solid #344568;
+    border-radius: 13px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+
+  .help-icon {
+    color: #a8b5ff;
+    font-size: 22px;
+    margin-bottom: 9px;
+  }
+
+  .help-card strong {
+    font-size: 13px;
+  }
+
+  .help-card p {
+    color: #aab7d0;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .sidebar-footer {
+    color: #71809e;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding-left: 5px;
+  }
+
+  /* MAIN CONTENT */
+
+  .main {
+    margin-left: 250px;
+    padding: 0 42px;
+    max-width: 1700px;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    min-height: 112px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .breadcrumb {
+    color: #8994a8;
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .breadcrumb strong {
+    color: #43516a;
+  }
+
+  .topbar h2 {
+    font-size: 19px;
+    margin: 0;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    border: 1px solid #e1e6ef;
+    border-radius: 9px;
+    background: white;
+    color: #334155;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .2s;
+  }
+
+  .theme-toggle:hover {
+    background: #edf1ff;
+    border-color: #c5d1ff;
+  }
+
+  #themeIcon {
+    font-size: 17px;
+  }
+
+  .page-content {
+    min-height: 400px;
+  }
+
+  /* FOOTER */
+
+  .footer {
+    border-top: 1px solid #e8ecf3;
+    padding: 22px 0;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .footer p,
+  .footer > span {
+    color: #98a1b1;
+    font-size: 10px;
+  }
+
+  /* DARK MODE */
+
+  html[data-theme="dark"] body {
+    background: #0b1220;
+    color: #e5eaf5;
+  }
+
+  html[data-theme="dark"] .main {
+    background: #0b1220;
+  }
+
+  html[data-theme="dark"] .topbar h2 {
+    color: #e5eaf5;
+  }
+
+  html[data-theme="dark"] .breadcrumb {
+    color: #94a3b8;
+  }
+
+  html[data-theme="dark"] .breadcrumb strong {
+    color: #cbd5e1;
+  }
+
+  html[data-theme="dark"] .theme-toggle {
+    background: #172236;
+    color: #e5eaf5;
+    border-color: #35445d;
+  }
+
+  html[data-theme="dark"] .theme-toggle:hover {
+    background: #26375d;
+  }
+
+  html[data-theme="dark"] .footer {
+    border-color: #293750;
+  }
+
+  html[data-theme="dark"] .footer p,
+  html[data-theme="dark"] .footer > span {
+    color: #94a3b8;
+  }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 760px) {
+    .sidebar {
+      position: relative;
+      width: 100%;
+      padding: 17px 20px;
+    }
+
+    .brand {
+      margin: 0;
+    }
+
+    .sidebar-label,
+    .sidebar nav,
+    .sidebar-bottom {
+      display: none;
+    }
+
+    .main {
+      margin-left: 0;
+      padding: 0 18px;
+    }
+
+    .topbar {
+      min-height: 85px;
+    }
+
+    .topbar h2 {
+      font-size: 16px;
+    }
+
+    .theme-toggle {
+      padding: 9px 11px;
+    }
+  }
+</style>
+</html>
