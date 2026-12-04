@@ -1,3 +1,4 @@
+
 ---
 import MainLayout from "../../../../layouts/MainLayout.astro";
 ---
@@ -7,144 +8,1417 @@ import MainLayout from "../../../../layouts/MainLayout.astro";
         pageTitle="Introduction to Formal Methods"
         activePage="formal-methods"
 >
-    <section class="lesson-header">
+    <div class="lesson-container">
         <a href="/modules/formal-methods/" class="back-link">
             ← Back to Formal Methods
         </a>
 
-        <div class="lesson-label">FORMAL METHODS · TOPIC 01</div>
+        <header class="lesson-header">
+            <span class="lesson-label">FORMAL METHODS · LESSON 01</span>
+            <h1>Introduction to Formal Methods</h1>
+            <p>
+                Learn why software systems need mathematical descriptions,
+                how software errors affect the real world, and how Formal
+                Methods help developers build more reliable systems.
+            </p>
+            <div class="lesson-meta">
+                <span>📖 Lecture 01</span>
+                <span>⏱️ 25–35 min read</span>
+                <span>🎓 Study Notes</span>
+            </div>
+        </header>
 
-        <h1>Introduction to Formal Methods</h1>
-
-        <p>
-            Learn the fundamental concepts of formal methods and how mathematical
-            techniques are used to specify and verify computer systems.
-        </p>
-    </section>
-
-    <section class="lesson-content">
-        <div class="content-card">
-            <h2>1. Learning Objectives</h2>
-            <p>After studying this lesson, you should be able to:</p>
+        <!-- Learning objectives -->
+        <section class="content-card">
+            <span class="section-number">01</span>
+            <h2>Learning Objectives</h2>
+            <p>
+                Before studying this lesson, understand what you are
+                expected to learn. By the end, you should be able to:
+            </p>
             <ul>
-                <li>Define formal methods.</li>
-                <li>Explain why formal methods are important in software development.</li>
-                <li>Identify the main stages of formal specification.</li>
-                <li>Understand the difference between formal and informal methods.</li>
+                <li>Explain what Formal Methods are.</li>
+                <li>Understand why software reliability is important.</li>
+                <li>Identify problems caused by software errors.</li>
+                <li>Explain the limitations of natural language and UML.</li>
+                <li>Understand why software testing cannot find every possible bug.</li>
+                <li>Recognise safety and security critical systems.</li>
+                <li>Explain what a Formal Specification is.</li>
+                <li>Distinguish between specification and implementation.</li>
+                <li>Describe the basic idea of the B-Method and Abstract Machines.</li>
             </ul>
-        </div>
+        </section>
 
-        <div class="content-card">
-            <h2>2. What are Formal Methods?</h2>
-            <p>
-                Formal methods are mathematical techniques used to specify, develop
-                and verify computer systems. They provide a precise way to describe
-                how a system should behave.
-            </p>
-            <p>
-                Unlike ordinary natural-language descriptions, formal specifications
-                use mathematical notation and logic to reduce ambiguity.
-            </p>
-        </div>
+        <!-- Formal methods -->
+        <section class="content-card">
+            <span class="section-number">02</span>
+            <h2>What are Formal Methods?</h2>
 
-        <div class="content-card">
-            <h2>3. Why are Formal Methods Important?</h2>
+            <p>
+                Formal Methods are techniques that use <strong>mathematics
+                and logic to describe and check software systems.</strong>
+            </p>
+
+            <p>
+                In ordinary software development, developers first try to
+                understand what a customer wants. They then design and build
+                a system that meets those requirements.
+            </p>
+
+            <p>
+                However, describing requirements using ordinary language
+                can sometimes create misunderstandings. Formal Methods
+                help solve this problem by using mathematical rules and
+                precise descriptions.
+            </p>
+
+            <h3>Understand it in three steps</h3>
+
+            <div class="step-list">
+                <div class="step-item">
+                    <span>1</span>
+                    <div>
+                        <strong>Describe the system</strong>
+                        <p>Explain what the software is expected to do.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span>2</span>
+                    <div>
+                        <strong>Use mathematics and logic</strong>
+                        <p>Represent the requirements using precise mathematical rules.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <span>3</span>
+                    <div>
+                        <strong>Check the rules</strong>
+                        <p>Check whether the system satisfies the specified requirements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>A simple example</h3>
+            <p>
+                Imagine that we are developing a university student
+                registration system.
+            </p>
+
+            <div class="example-box">
+                <strong>Requirement:</strong>
+                <p>A student must be registered before accessing course materials.</p>
+            </div>
+
+            <p>
+                We can express this as a rule:
+            </p>
+
+            <div class="formula-box">
+                <code>Access to course materials → Student is registered</code>
+            </div>
+
+            <p>
+                This means that access to course materials is allowed
+                only when the student is registered.
+            </p>
+
+            <div class="key-point">
+                <strong>Remember: </strong>
+                Formal Methods use mathematics and logic to describe
+                software requirements precisely and check whether
+                important rules are satisfied.
+            </div>
+        </section>
+
+        <!-- Why -->
+        <section class="content-card">
+            <span class="section-number">03</span>
+            <h2>Why do we need Formal Methods?</h2>
+
+            <p>
+                Today, software controls many important activities.
+                We use software for banking, transportation, healthcare,
+                communication and many other services.
+            </p>
+
+            <p>
+                Because people depend on software, even a small software
+                error can sometimes cause a serious problem.
+            </p>
+
+            <h3>Possible consequences of software errors</h3>
+
+            <div class="consequence-grid">
+                <div class="consequence-item">
+                    <span class="consequence-icon">💻</span>
+                    <h3>Small Problems</h3>
+                    <p>
+                        A laptop application may crash or stop responding.
+                    </p>
+                </div>
+
+                <div class="consequence-item">
+                    <span class="consequence-icon">💰</span>
+                    <h3>Financial Losses</h3>
+                    <p>
+                        A banking system may process an unauthorised
+                        financial transfer.
+                    </p>
+                </div>
+
+                <div class="consequence-item">
+                    <span class="consequence-icon">🚀</span>
+                    <h3>Loss of Property</h3>
+                    <p>
+                        Software failure may damage expensive equipment,
+                        such as the Ariane 5 rocket in 1996.
+                    </p>
+                </div>
+
+                <div class="consequence-item">
+                    <span class="consequence-icon">⚠️</span>
+                    <h3>Loss of Life</h3>
+                    <p>
+                        Software failures in medical equipment or
+                        self-driving vehicles can put human lives at risk.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Why is this important?</h3>
+            <p>
+                When software is used for a less important task, an error
+                may only be inconvenient. But when software controls a
+                medical device or transportation system, an error may
+                have much more serious consequences.
+            </p>
+
+            <p>
+                Therefore, developers need ways to describe requirements
+                carefully and check that important rules are satisfied.
+                Formal Methods provide mathematical techniques for this.
+            </p>
+
+            <div class="key-point">
+                <strong>Exam Point:</strong>
+                Software bugs can cause financial losses, property damage
+                and even loss of human life. Formal Methods help improve
+                the reliability of important software systems.
+            </div>
+        </section>
+
+        <!-- Complex projects -->
+        <section class="content-card">
+            <span class="section-number">04</span>
+            <h2>Lessons from Complex Software Projects</h2>
+
+            <p>
+                Developing large software systems is difficult.
+                A system may contain many features, components,
+                users and requirements.
+            </p>
+
+            <p>
+                One important lesson from complex software projects is
+                that errors are not always created when programmers
+                write the code. Some errors begin much earlier.
+            </p>
+
+            <h3>Where can errors be introduced?</h3>
+
+            <div class="development-flow">
+                <div class="flow-stage">
+                    <strong>Requirements</strong>
+                    <p>Understanding what the customer needs.</p>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-stage">
+                    <strong>Specification</strong>
+                    <p>Describing exactly what the system should do.</p>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-stage">
+                    <strong>Design</strong>
+                    <p>Planning how the system will be organised.</p>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-stage">
+                    <strong>Implementation</strong>
+                    <p>Writing the actual program code.</p>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-stage">
+                    <strong>Testing and Maintenance</strong>
+                    <p>Finding problems and correcting them.</p>
+                </div>
+            </div>
+
+            <p>
+                An error introduced during requirements or design may
+                remain hidden until the system is implemented and tested.
+            </p>
+
+            <h3>Main reasons for errors</h3>
+            <ol>
+                <li>
+                    <strong>Lack of precision in requirements:</strong>
+                    Requirements do not explain exactly what the system
+                    should do.
+                </li>
+                <li>
+                    <strong>Incomplete specifications:</strong>
+                    Some important system behaviours or conditions
+                    are not described.
+                </li>
+                <li>
+                    <strong>Poor design decisions:</strong>
+                    The system may be designed using incorrect
+                    assumptions or unsuitable approaches.
+                </li>
+            </ol>
+
+            <h3>Why are early errors expensive?</h3>
+            <p>
+                Imagine that a university registration system has an
+                incorrect rule about course enrolment.
+            </p>
+
+            <p>
+                If the error is discovered before development, the
+                requirement can be corrected. But if developers have
+                already built many features using that incorrect rule,
+                several parts of the system may need to be changed.
+            </p>
+
+            <div class="key-point">
+                <strong>Remember: </strong>
+                Errors introduced during early stages of software
+                development can become more expensive to fix when
+                discovered later.
+            </div>
+        </section>
+
+        <!-- Natural language -->
+        <section class="content-card">
+            <span class="section-number">05</span>
+            <h2>Problems with Natural Language</h2>
+
+            <p>
+                Natural language means the ordinary language people use
+                to communicate, such as English.
+            </p>
+
+            <p>
+                Developers often use natural language to write software
+                requirements because it is easy for customers and
+                programmers to understand.
+            </p>
+
+            <h3>Example requirement</h3>
+            <div class="example-box">
+                "The system should allow students to register for courses."
+            </div>
+
+            <p>
+                This statement sounds clear. However, it does not explain
+                all the conditions of registration.
+            </p>
+
+            <p>For example:</p>
             <ul>
-                <li>Reduce ambiguity in system requirements.</li>
-                <li>Help identify errors during system design.</li>
-                <li>Improve software reliability and correctness.</li>
-                <li>Support mathematical verification of system behaviour.</li>
+                <li>Can any student register for any course?</li>
+                <li>Is there a maximum number of courses?</li>
+                <li>Can a student register after the deadline?</li>
+                <li>Does the student need to complete prerequisites?</li>
             </ul>
-        </div>
 
-        <div class="content-card">
-            <h2>4. Key Takeaway</h2>
             <p>
-                Formal methods use mathematics and logic to describe and reason about
-                computer systems precisely, helping developers build more reliable
-                software.
+                Different people may understand the original sentence
+                in different ways.
             </p>
+
+            <h3>Two main problems</h3>
+
+            <div class="two-column">
+                <div class="concept-item">
+                    <h3>Ambiguous</h3>
+                    <p>
+                        A statement is ambiguous when it can have
+                        more than one meaning.
+                    </p>
+                    <div class="mini-example">
+                        Different programmers may interpret the same
+                        requirement differently.
+                    </div>
+                </div>
+
+                <div class="concept-item">
+                    <h3>Imprecise</h3>
+                    <p>
+                        A statement is imprecise when it does not
+                        explain something exactly.
+                    </p>
+                    <div class="mini-example">
+                        A requirement may not specify the maximum
+                        number of courses.
+                    </div>
+                </div>
+            </div>
+
+            <h3>Why is this a problem?</h3>
+            <p>
+                If two programmers understand a requirement differently,
+                they may build two different solutions even though
+                they are working from the same requirement.
+            </p>
+
+            <div class="key-point">
+                <strong>Exam Point:</strong>
+                Natural language can be ambiguous and imprecise.
+                Different programmers may interpret the same
+                requirement differently.
+            </div>
+        </section>
+
+        <!-- UML -->
+        <section class="content-card">
+            <span class="section-number">06</span>
+            <h2>UML – A Partial Solution</h2>
+
+            <p>
+                UML stands for <strong>Unified Modeling Language</strong>.
+                It is used to represent software systems using diagrams.
+            </p>
+
+            <p>
+                Instead of explaining every part of a system using
+                paragraphs of text, developers can use diagrams
+                to represent the system's structure and relationships.
+            </p>
+
+            <h3>What does UML help us understand?</h3>
+            <ul>
+                <li>
+                    <strong>Subsystems and objects:</strong>
+                    The different parts of a software system.
+                </li>
+                <li>
+                    <strong>Relationships between data:</strong>
+                    How different objects or data elements are connected.
+                </li>
+                <li>
+                    <strong>Information flow:</strong>
+                    How information moves through a system.
+                </li>
+            </ul>
+
+            <h3>Why is UML only a partial solution?</h3>
+            <p>
+                UML makes software systems easier to represent and
+                understand. However, the lecture describes UML as a
+                <strong>non-formal structured methodology</strong>.
+            </p>
+
+            <p>
+                This means that using UML diagrams does not automatically
+                prove that the software is correct. Correctness still
+                relies on extensive testing.
+            </p>
+
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <span class="comparison-label">UML</span>
+                    <h3>Diagrams</h3>
+                    <p>
+                        Helps developers represent and understand
+                        software systems.
+                    </p>
+                </div>
+                <div class="comparison-item">
+                    <span class="comparison-label">FORMAL METHODS</span>
+                    <h3>Mathematics</h3>
+                    <p>
+                        Uses mathematical descriptions and logical
+                        rules to specify systems precisely.
+                    </p>
+                </div>
+            </div>
+
+            <div class="key-point">
+                <strong>Remember: </strong>
+                UML helps represent software systems, but it does not
+                remove the need for testing.
+            </div>
+        </section>
+
+        <!-- Testing -->
+        <section class="content-card">
+            <span class="section-number">07</span>
+            <h2>Limitations of Software Testing</h2>
+
+            <p>
+                Software testing is the process of checking a software
+                system to discover errors and unexpected behaviour.
+            </p>
+
+            <p>
+                Testing is very important. Developers test software
+                using different inputs and situations to see whether
+                it behaves as expected.
+            </p>
+
+            <h3>Why can't testing find every bug?</h3>
+
+            <p>
+                A software system may have a very large number of
+                possible inputs and situations. It may not be practical
+                to test every possible combination.
+            </p>
+
+            <h3>Simple example</h3>
+            <p>
+                Imagine a banking application that allows users to
+                transfer money.
+            </p>
+
+            <p>Developers may test:</p>
+            <ul>
+                <li>Transferring a small amount of money.</li>
+                <li>Transferring a large amount of money.</li>
+                <li>Transferring money to another account.</li>
+                <li>Transferring money when the account has insufficient funds.</li>
+            </ul>
+
+            <p>
+                These tests may work correctly. However, there may still
+                be another situation that the developers have not tested.
+            </p>
+
+            <p>
+                Therefore, successful test results do not prove that
+                every possible situation is error-free.
+            </p>
+
+            <h3>Example from the lecture: Windows XP</h3>
+            <div class="example-box">
+                <p>
+                    Microsoft performed post-mortem formal analysis
+                    on Windows XP and discovered many previously
+                    undetected errors, including thousands of
+                    null pointer exceptions.
+                </p>
+                <p>
+                    This happened despite years of updates and
+                    hundreds of millions of users.
+                </p>
+            </div>
+
+            <h3>What does this teach us?</h3>
+            <ul>
+                <li>Testing is useful for finding bugs.</li>
+                <li>Testing can reduce software errors.</li>
+                <li>Successful tests do not guarantee that all bugs are absent.</li>
+                <li>Formal analysis can help discover problems that testing missed.</li>
+            </ul>
+
+            <div class="key-point">
+                <strong>Important Exam Answer: </strong>
+                Testing can reduce bugs, but it cannot guarantee their
+                complete absence because it is not practical to test
+                every possible input and situation.
+            </div>
+        </section>
+
+        <!-- Critical systems -->
+        <section class="content-card">
+            <span class="section-number">08</span>
+            <h2>Safety and Security Critical Systems</h2>
+
+            <p>
+                Some software systems are more important than ordinary
+                applications because their failure can cause serious
+                consequences.
+            </p>
+
+            <p>
+                These are called safety and security critical systems.
+            </p>
+
+            <h3>Examples</h3>
+            <div class="consequence-grid">
+                <div class="consequence-item">
+                    <span class="consequence-icon">🏦</span>
+                    <h3>Banking Systems</h3>
+                    <p>Software failures may affect money and financial transactions.</p>
+                </div>
+                <div class="consequence-item">
+                    <span class="consequence-icon">🚆</span>
+                    <h3>Railway Systems</h3>
+                    <p>Software failures may affect railway safety.</p>
+                </div>
+                <div class="consequence-item">
+                    <span class="consequence-icon">🚗</span>
+                    <h3>Automotive Systems</h3>
+                    <p>Software may control important vehicle functions.</p>
+                </div>
+                <div class="consequence-item">
+                    <span class="consequence-icon">⚗️</span>
+                    <h3>Chemical Systems</h3>
+                    <p>Software failures may affect industrial processes.</p>
+                </div>
+            </div>
+
+            <h3>Certification Standards</h3>
+            <p>
+                The lecture introduces two standards used to describe
+                different assurance levels.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Standard</th>
+                        <th>Full Meaning</th>
+                        <th>Purpose</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>EAL</td>
+                        <td>Evaluation Assurance Level</td>
+                        <td>Security of information systems</td>
+                    </tr>
+                    <tr>
+                        <td>SIL</td>
+                        <td>Safety Integrity Level</td>
+                        <td>Safety of systems</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Understanding the levels</h3>
+            <ul>
+                <li><strong>EAL1 – EAL7:</strong> Levels introduced for security assurance.</li>
+                <li><strong>SIL1 – SIL4:</strong> Levels introduced for safety integrity.</li>
+                <li><strong>SIL4:</strong> Represents a very high safety level.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Lecture fact:</strong>
+                The lecture states that SIL4 Mean Time to Failure
+                is about 100,000 years.
+            </div>
+
+            <p>
+                Formal Methods are essential or legally required for
+                the highest certification levels, according to
+                the lecture.
+            </p>
+
+            <div class="key-point">
+                <strong>Remember: </strong>
+                EAL relates to security assurance, while SIL relates
+                to safety integrity.
+            </div>
+        </section>
+
+        <!-- Formal specification -->
+        <section class="content-card">
+            <span class="section-number">09</span>
+            <h2>What is a Formal Specification?</h2>
+
+            <p>
+                A Formal Specification is a precise description of
+                what a software system should do.
+            </p>
+
+            <p>
+                It uses mathematics, logic and mathematical structures
+                such as sets to describe the requirements of a system.
+            </p>
+
+            <p>
+                Think of it as a detailed mathematical description
+                of the expected behaviour of software.
+            </p>
+
+            <h3>Main characteristics</h3>
+
+            <div class="characteristic-list">
+                <div class="characteristic">
+                    <strong>1. More detailed and precise than UML</strong>
+                    <p>
+                        It uses mathematical descriptions to explain
+                        system requirements more precisely.
+                    </p>
+                </div>
+                <div class="characteristic">
+                    <strong>2. More abstract than programming code</strong>
+                    <p>
+                        It describes the system without needing to
+                        provide all the actual programming instructions.
+                    </p>
+                </div>
+                <div class="characteristic">
+                    <strong>3. Describes WHAT, not HOW</strong>
+                    <p>
+                        It describes what an operation should achieve,
+                        rather than the exact steps used to implement it.
+                    </p>
+                </div>
+                <div class="characteristic">
+                    <strong>4. Defines properties of data</strong>
+                    <p>
+                        It can define rules that data must always satisfy.
+                    </p>
+                </div>
+                <div class="characteristic">
+                    <strong>5. Describes changes to data</strong>
+                    <p>
+                        It explains how operations are expected to
+                        change the system's data.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Simple example</h3>
+            <p>
+                Imagine a student registration system. A formal
+                specification may describe a rule that a student
+                must be registered before accessing course materials.
+            </p>
+
+            <p>
+                It describes the required behaviour without explaining
+                which programming language or code should be used.
+            </p>
+
+            <div class="key-point">
+                <strong>Remember: </strong>
+                A Formal Specification describes system requirements
+                precisely using mathematical and logical concepts.
+            </div>
+        </section>
+
+        <!-- Spec vs implementation -->
+        <section class="content-card">
+            <span class="section-number">10</span>
+            <h2>Specification vs Implementation</h2>
+
+            <p>
+                This is one of the most important concepts in
+                the introduction to Formal Methods.
+            </p>
+
+            <p>
+                A specification and an implementation are related,
+                but they do not mean the same thing.
+            </p>
+
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <span class="comparison-label">SPECIFICATION</span>
+                    <h3>WHAT</h3>
+                    <p>
+                        Describes what the system should do.
+                    </p>
+                </div>
+                <div class="comparison-item">
+                    <span class="comparison-label">IMPLEMENTATION</span>
+                    <h3>HOW</h3>
+                    <p>
+                        Describes how the system performs the required tasks.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Practical example: University registration</h3>
+
+            <div class="example-box">
+                <strong>Specification – WHAT?</strong>
+                <p>
+                    A student can register for a course only if
+                    the student satisfies the course requirements.
+                </p>
+            </div>
+
+            <div class="example-box">
+                <strong>Implementation – HOW?</strong>
+                <p>
+                    The program checks the student's details,
+                    checks the course requirements and then
+                    updates the registration database.
+                </p>
+            </div>
+
+            <p>
+                Notice the difference: the specification describes
+                the expected rule. The implementation describes
+                the actual process used to achieve it.
+            </p>
+
+            <div class="key-point">
+                <strong>Important Exam Question: </strong>
+                What is the difference between a specification
+                and an implementation?
+
+                <p>
+                    <strong>Answer:</strong> A specification describes
+                    WHAT a system should do, while an implementation
+                    describes HOW the system performs those tasks.
+                </p>
+            </div>
+        </section>
+
+        <!-- B Method -->
+        <section class="content-card">
+            <span class="section-number">11</span>
+            <h2>Introduction to the B-Method</h2>
+
+            <p>
+                The B-Method is a formal method used to specify
+                software systems using mathematical concepts.
+            </p>
+
+            <p>
+                Instead of describing a system only through ordinary
+                sentences, the B-Method uses mathematical structures
+                and rules to represent its data and behaviour.
+            </p>
+
+            <h3>What are Abstract Machines?</h3>
+            <p>
+                B specifications consist of <strong>Abstract Machines (AM)</strong>.
+            </p>
+
+            <p>
+                An Abstract Machine is a model of part of a software
+                system. It describes the data stored by that part
+                of the system and the operations that can be performed
+                on that data.
+            </p>
+
+            <p>
+                The lecture compares an Abstract Machine to a class
+                in object-oriented programming.
+            </p>
+
+            <h3>Three important elements</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Meaning</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Name</td>
+                        <td>Identifies the machine.</td>
+                    </tr>
+                    <tr>
+                        <td>Local State</td>
+                        <td>Variables that store data.</td>
+                    </tr>
+                    <tr>
+                        <td>Interface</td>
+                        <td>Operations used to access or update data.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Simple example: Student Machine</h3>
+            <p>
+                Imagine an Abstract Machine called Student.
+                It represents part of a university system.
+            </p>
+
+            <div class="machine-example">
+                <div class="machine-heading">STUDENT MACHINE</div>
+                <div class="machine-part">
+                    <strong>Machine name</strong>
+                    <p>Student</p>
+                </div>
+                <div class="machine-part">
+                    <strong>Data</strong>
+                    <p>Student details and registration information.</p>
+                </div>
+                <div class="machine-part">
+                    <strong>Behaviour</strong>
+                    <p>An operation to register a student.</p>
+                </div>
+            </div>
+
+            <p>
+                This example helps us understand the basic idea:
+                an Abstract Machine describes what data a system
+                stores and what actions can be performed on it.
+            </p>
+
+            <h3>Mathematical concepts used in the B-Method</h3>
+            <ul>
+                <li><strong>Set Theory:</strong> Working with collections of values.</li>
+                <li><strong>Predicate Logic:</strong> Expressing conditions and logical statements.</li>
+                <li><strong>Relations:</strong> Representing relationships between values.</li>
+                <li><strong>Functions:</strong> Representing mappings between values.</li>
+                <li><strong>Sequences:</strong> Representing ordered collections of values.</li>
+            </ul>
+
+            <p>
+                The lecture also introduces programming language
+                concepts such as operations with arguments, return
+                values, conditional statements and multiple machines.
+            </p>
+
+            <div class="info-box">
+                <strong>What comes next?</strong>
+                The following lessons will explore sets, constants,
+                variables, relations, logic, sequences and the
+                structure of B specifications in more detail.
+            </div>
+
+            <div class="key-point">
+                <strong>Remember: </strong>
+                The B-Method uses mathematical concepts to specify
+                software systems. Its specifications consist of
+                Abstract Machines that describe data and behaviour.
+            </div>
+        </section>
+
+        <!-- Revision -->
+        <section class="content-card revision-card">
+            <span class="section-number">12</span>
+            <h2>Quick Revision – Test Your Understanding</h2>
+
+            <p>
+                Try answering these questions without looking at
+                the explanations above.
+            </p>
+
+            <div class="question">
+                <strong>1. What are Formal Methods?</strong>
+                <p>
+                    Techniques that use mathematics and logic to
+                    describe and check software systems.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>2. Why are Formal Methods important?</strong>
+                <p>
+                    They help describe requirements precisely and
+                    improve software reliability.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>3. What are the two main problems with natural language?</strong>
+                <p>
+                    Ambiguity and imprecision.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>4. What does UML stand for?</strong>
+                <p>
+                    Unified Modeling Language.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>5. Why can't testing guarantee that all bugs are found?</strong>
+                <p>
+                    Because testing cannot practically cover every
+                    possible input and situation.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>6. What do EAL and SIL stand for?</strong>
+                <p>
+                    EAL means Evaluation Assurance Level.
+                    SIL means Safety Integrity Level.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>7. What is a Formal Specification?</strong>
+                <p>
+                    A precise description of what a software system
+                    should do, using mathematics and logic.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>8. What is the difference between specification and implementation?</strong>
+                <p>
+                    Specification describes WHAT the system should do.
+                    Implementation describes HOW it does it.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>9. What is the B-Method?</strong>
+                <p>
+                    A formal method used to specify software systems
+                    using mathematical concepts.
+                </p>
+            </div>
+
+            <div class="question">
+                <strong>10. What is an Abstract Machine?</strong>
+                <p>
+                    A model of part of a software system that
+                    describes its data and behaviour.
+                </p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="content-card takeaway-card">
+            <span class="lesson-label">FINAL SUMMARY</span>
+            <h2>What should you understand from this lesson?</h2>
+
+            <p>
+                Formal Methods use mathematics and logic to describe
+                software systems precisely. They are important because
+                software errors can cause serious consequences.
+            </p>
+
+            <ul>
+                <li>Natural language can be ambiguous and imprecise.</li>
+                <li>UML helps represent software systems but is not a formal method in this lecture's description.</li>
+                <li>Testing can find bugs but cannot guarantee their complete absence.</li>
+                <li>Formal Specifications describe what a system should do.</li>
+                <li>Implementation describes how a system performs those tasks.</li>
+                <li>The B-Method uses Abstract Machines to represent data and behaviour.</li>
+            </ul>
+
+            <p>
+                <strong>Study tip:</strong> Understand the meaning of each
+                concept first. Then learn the definition, study the example
+                and practise answering questions without looking at the notes.
+            </p>
+        </section>
+
+        <div class="lesson-footer">
+            <a href="/modules/formal-methods/" class="next-link">
+                ← Back to Formal Methods Topics
+            </a>
         </div>
-    </section>
+    </div>
 </MainLayout>
 
 <style>
-    .lesson-header {
-        margin-bottom: 28px;
+    .lesson-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 10px 0 50px;
     }
 
     .back-link {
         display: inline-block;
-        margin-bottom: 24px;
-        color: var(--accent, #6366f1);
+        margin-bottom: 28px;
+        color: #6366f1;
         text-decoration: none;
+        font-size: 0.9rem;
         font-weight: 600;
     }
 
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .lesson-header {
+        margin-bottom: 32px;
+    }
+
     .lesson-label {
+        display: inline-block;
         color: #6366f1;
-        font-size: 12px;
+        font-size: 0.75rem;
         font-weight: 800;
-        letter-spacing: 1.5px;
+        letter-spacing: 1.2px;
         margin-bottom: 12px;
     }
 
     .lesson-header h1 {
-        font-size: clamp(28px, 4vw, 40px);
-        margin: 0 0 12px;
-        color: var(--text-primary, #172033);
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        line-height: 1.2;
+        margin: 0 0 14px;
+        color: #172033;
     }
 
-    .lesson-header p {
+    .lesson-header > p {
         max-width: 720px;
+        color: #64748b;
         line-height: 1.8;
-        color: var(--text-secondary, #64748b);
+        font-size: 1rem;
     }
 
-    .lesson-content {
-        display: grid;
+    .lesson-meta {
+        display: flex;
+        flex-wrap: wrap;
         gap: 18px;
-        max-width: 900px;
+        margin-top: 20px;
+        color: #64748b;
+        font-size: 0.85rem;
     }
 
     .content-card {
-        background: var(--card-bg, #fff);
-        border: 1px solid var(--border-color, #e5e7eb);
+        position: relative;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
         border-radius: 16px;
-        padding: 26px;
+        padding: 30px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    .section-number {
+        display: inline-block;
+        color: #6366f1;
+        background: #eef2ff;
+        border-radius: 7px;
+        padding: 5px 9px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        margin-bottom: 12px;
     }
 
     .content-card h2 {
-        margin: 0 0 16px;
-        font-size: 20px;
-        color: var(--text-primary, #172033);
+        font-size: 1.4rem;
+        color: #172033;
+        margin: 0 0 18px;
+    }
+
+    .content-card h3 {
+        color: #334155;
+        font-size: 1.02rem;
+        margin: 25px 0 10px;
     }
 
     .content-card p,
     .content-card li {
-        color: var(--text-secondary, #64748b);
-        line-height: 1.8;
+        color: #475569;
+        line-height: 1.85;
+        font-size: 0.95rem;
     }
 
-    .content-card ul {
-        padding-left: 22px;
+    .content-card ul,
+    .content-card ol {
+        padding-left: 24px;
     }
 
     .content-card li {
+        padding-left: 4px;
         margin-bottom: 8px;
     }
 
-    :global(html[data-theme="dark"]) .lesson-header h1 {
-        color: #f1f5f9;
+    .info-box,
+    .key-point,
+    .example-box,
+    .formula-box {
+        padding: 19px 21px;
+        border-radius: 12px;
+        margin: 20px 0;
+        line-height: 1.8;
     }
 
-    :global(html[data-theme="dark"]) .content-card {
-        background: #182235;
-        border-color: #2d3a50;
+    .info-box {
+        background: #f1f5ff;
+        border: 1px solid #dbe4ff;
+        color: #334155;
     }
 
-    :global(html[data-theme="dark"]) .content-card h2 {
-        color: #f1f5f9;
+    .key-point {
+        background: #eefcf5;
+        border: 1px solid #c7f0d9;
+        color: #166534;
+    }
+
+    .key-point p {
+        color: inherit;
+    }
+
+    .example-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+    }
+
+    .formula-box {
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        color: #3730a3;
+        text-align: center;
+        overflow-x: auto;
+    }
+
+    .formula-box code {
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    .step-list {
+        display: grid;
+        gap: 12px;
+        margin: 22px 0;
+    }
+
+    .step-item {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        padding: 17px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .step-item > span {
+        display: grid;
+        place-items: center;
+        min-width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #4f46e5;
+        color: white;
+        font-weight: 800;
+    }
+
+    .step-item strong {
+        color: #334155;
+    }
+
+    .step-item p {
+        margin: 4px 0 0;
+    }
+
+    .consequence-grid,
+    .two-column,
+    .comparison-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 20px 0;
+    }
+
+    .consequence-item,
+    .concept-item,
+    .comparison-item {
+        padding: 20px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f8fafc;
+    }
+
+    .consequence-icon {
+        font-size: 1.6rem;
+    }
+
+    .consequence-item h3,
+    .concept-item h3 {
+        margin: 10px 0 6px;
+    }
+
+    .consequence-item p,
+    .concept-item p {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .mini-example {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e2e8f0;
+        color: #64748b;
+        font-size: 0.85rem;
+        line-height: 1.7;
+    }
+
+    .development-flow {
+        display: grid;
+        justify-items: center;
+        margin: 22px 0;
+    }
+
+    .flow-stage {
+        width: 100%;
+        max-width: 500px;
+        padding: 15px 20px;
+        text-align: center;
+        border: 1px solid #c7d2fe;
+        border-radius: 11px;
+        background: #f1f5ff;
+    }
+
+    .flow-stage strong {
+        color: #3730a3;
+    }
+
+    .flow-stage p {
+        margin: 4px 0 0;
+        font-size: 0.88rem;
+    }
+
+    .flow-arrow {
+        padding: 5px;
+        color: #6366f1;
+        font-size: 1.3rem;
+        font-weight: 800;
+    }
+
+    .comparison-item h3 {
+        font-size: 1.5rem;
+        color: #4f46e5;
+        margin: 10px 0;
+    }
+
+    .comparison-label {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        font-weight: 800;
+        color: #64748b;
+    }
+
+    .comparison-item p {
+        margin-bottom: 0;
+    }
+
+    .characteristic-list {
+        display: grid;
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .characteristic {
+        padding: 17px 19px;
+        border-left: 4px solid #6366f1;
+        border-radius: 0 10px 10px 0;
+        background: #f8fafc;
+    }
+
+    .characteristic strong {
+        color: #334155;
+    }
+
+    .characteristic p {
+        margin: 6px 0 0;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        margin: 18px 0;
+    }
+
+    .content-card table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 350px;
+    }
+
+    .content-card th,
+    .content-card td {
+        text-align: left;
+        padding: 13px 15px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    .content-card th {
+        color: #334155;
+        background: #f8fafc;
+        font-weight: 700;
+    }
+
+    .machine-example {
+        border: 1px solid #c7d2fe;
+        border-radius: 13px;
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    .machine-heading {
+        background: #4f46e5;
+        color: white;
+        padding: 14px 18px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .machine-part {
+        padding: 15px 18px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+    }
+
+    .machine-part:last-child {
+        border-bottom: none;
+    }
+
+    .machine-part strong {
+        color: #3730a3;
+    }
+
+    .machine-part p {
+        margin: 5px 0 0;
+    }
+
+    .revision-card {
+        border-color: #c7d2fe;
+    }
+
+    .question {
+        padding: 16px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .question:last-child {
+        border-bottom: none;
+    }
+
+    .question strong {
+        color: #334155;
+    }
+
+    .question p {
+        margin: 8px 0 0;
+    }
+
+    .takeaway-card {
+        background: #f1f5ff;
+        border-color: #c7d2fe;
+    }
+
+    .takeaway-card h2 {
+        margin-bottom: 12px;
+    }
+
+    .lesson-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 28px;
+    }
+
+    .next-link {
+        display: inline-block;
+        padding: 13px 20px;
+        background: #4f46e5;
+        color: #ffffff;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .next-link:hover {
+        background: #4338ca;
     }
 
     /* Dark mode */
@@ -153,18 +1427,30 @@ import MainLayout from "../../../../layouts/MainLayout.astro";
         color: #f1f5f9;
     }
 
-    :global(html[data-theme="dark"]) .lesson-header p,
+    :global(html[data-theme="dark"]) .lesson-header > p,
     :global(html[data-theme="dark"]) .content-card p,
-    :global(html[data-theme="dark"]) .content-card li {
+    :global(html[data-theme="dark"]) .content-card li,
+    :global(html[data-theme="dark"]) .content-card td {
         color: #cbd5e1;
     }
 
-    :global(html[data-theme="dark"]) .lesson-label {
+    :global(html[data-theme="dark"]) .content-card h3,
+    :global(html[data-theme="dark"]) .content-card th,
+    :global(html[data-theme="dark"]) .step-item strong,
+    :global(html[data-theme="dark"]) .characteristic strong,
+    :global(html[data-theme="dark"]) .machine-part strong,
+    :global(html[data-theme="dark"]) .question strong {
+        color: #e2e8f0;
+    }
+
+    :global(html[data-theme="dark"]) .lesson-label,
+    :global(html[data-theme="dark"]) .back-link {
         color: #a5b4fc;
     }
 
-    :global(html[data-theme="dark"]) .back-link {
-        color: #a5b4fc;
+    :global(html[data-theme="dark"]) .lesson-meta,
+    :global(html[data-theme="dark"]) .comparison-label {
+        color: #94a3b8;
     }
 
     :global(html[data-theme="dark"]) .content-card {
@@ -172,4 +1458,112 @@ import MainLayout from "../../../../layouts/MainLayout.astro";
         border-color: #2d3a50;
     }
 
+    :global(html[data-theme="dark"]) .section-number {
+        background: #293653;
+        color: #a5b4fc;
+    }
+
+    :global(html[data-theme="dark"]) .info-box,
+    :global(html[data-theme="dark"]) .example-box,
+    :global(html[data-theme="dark"]) .consequence-item,
+    :global(html[data-theme="dark"]) .concept-item,
+    :global(html[data-theme="dark"]) .comparison-item,
+    :global(html[data-theme="dark"]) .step-item,
+    :global(html[data-theme="dark"]) .characteristic,
+    :global(html[data-theme="dark"]) .machine-part,
+    :global(html[data-theme="dark"]) .content-card th {
+        background: #202d42;
+        border-color: #35445c;
+        color: #cbd5e1;
+    }
+
+    :global(html[data-theme="dark"]) .key-point {
+        background: #17352e;
+        border-color: #285b49;
+        color: #a7f3d0;
+    }
+
+    :global(html[data-theme="dark"]) .key-point p {
+        color: #a7f3d0;
+    }
+
+    :global(html[data-theme="dark"]) .formula-box {
+        background: #293653;
+        border-color: #465b88;
+        color: #c7d2fe;
+    }
+
+    :global(html[data-theme="dark"]) .flow-stage {
+        background: #202d42;
+        border-color: #394b75;
+    }
+
+    :global(html[data-theme="dark"]) .flow-stage strong,
+    :global(html[data-theme="dark"]) .comparison-item h3 {
+        color: #a5b4fc;
+    }
+
+    :global(html[data-theme="dark"]) .flow-arrow {
+        color: #a5b4fc;
+    }
+
+    :global(html[data-theme="dark"]) .mini-example {
+        border-color: #35445c;
+        color: #94a3b8;
+    }
+
+    :global(html[data-theme="dark"]) .machine-example {
+        border-color: #465b88;
+    }
+
+    :global(html[data-theme="dark"]) .machine-heading {
+        background: #3730a3;
+    }
+
+    :global(html[data-theme="dark"]) .revision-card,
+    :global(html[data-theme="dark"]) .takeaway-card {
+        border-color: #394b75;
+    }
+
+    :global(html[data-theme="dark"]) .takeaway-card {
+        background: #202d42;
+    }
+
+    :global(html[data-theme="dark"]) .question {
+        border-color: #35445c;
+    }
+
+    :global(html[data-theme="dark"]) .content-card th,
+    :global(html[data-theme="dark"]) .content-card td {
+        border-bottom-color: #35445c;
+    }
+
+    @media (max-width: 640px) {
+        .lesson-container {
+            padding-top: 0;
+        }
+
+        .content-card {
+            padding: 20px;
+        }
+
+        .consequence-grid,
+        .two-column,
+        .comparison-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .lesson-meta {
+            gap: 10px;
+        }
+
+        .lesson-footer {
+            justify-content: stretch;
+        }
+
+        .next-link {
+            width: 100%;
+            text-align: center;
+        }
+    }
 </style>
