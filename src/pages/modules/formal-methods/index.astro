@@ -3,685 +3,607 @@
 import MainLayout from "../../../layouts/MainLayout.astro";
 
 const topics = [
-  {
-    number: "01",
-    title: "Introduction to Formal Methods",
-    description: "Understand formal methods and their importance in software development.",
-    icon: "⌘",
-    color: "blue"
-  },
-  {
-    number: "02",
-    title: "Mathematical Foundations",
-    description: "Learn the mathematical concepts used in formal reasoning.",
-    icon: "∑",
-    color: "purple"
-  },
-  {
-    number: "03",
-    title: "Propositional Logic",
-    description: "Explore propositions, logical operators and truth tables.",
-    icon: "⊢",
-    color: "orange"
-  },
-  {
-    number: "04",
-    title: "Predicate Logic",
-    description: "Study predicates, quantifiers and logical expressions.",
-    icon: "∀",
-    color: "green"
-  },
-  {
-    number: "05",
-    title: "Set Theory and Relations",
-    description: "Understand sets, set operations, relations and their properties.",
-    icon: "∩",
-    color: "blue"
-  },
-  {
-    number: "06",
-    title: "Functions and Sequences",
-    description: "Explore functions, mappings, sequences and their applications.",
-    icon: "ƒ",
-    color: "purple"
-  },
-  {
-    number: "07",
-    title: "Formal Specification",
-    description: "Learn how to describe system requirements using formal notation.",
-    icon: "▤",
-    color: "orange"
-  },
-  {
-    number: "08",
-    title: "Proof Techniques",
-    description: "Study mathematical proof methods and logical reasoning.",
-    icon: "✓",
-    color: "green"
-  }
+    {
+        number: "01",
+        title: "Formal Methods: Introduction",
+        description:
+            "Understand the fundamentals of formal methods and their role in software development.",
+        duration: "Introduction",
+        status: "Available",
+        href: "/modules/formal-methods/introduction/",
+        icon: "◈",
+        available: true,
+    },
+    {
+        number: "02",
+        title: "Sets, Constants and Variables",
+        description:
+            "Learn mathematical sets, constants, variables and their use in formal specifications.",
+        duration: "Coming soon",
+        status: "Coming Soon",
+        icon: "∑",
+    },
+    {
+        number: "03",
+        title: "Relations",
+        description:
+            "Explore relations, their properties and applications in formal modelling.",
+        duration: "Coming soon",
+        status: "Coming Soon",
+        icon: "↔",
+    },
+    {
+        number: "04",
+        title: "Logic",
+        description:
+            "Study propositions, logical operators, predicates and logical reasoning.",
+        duration: "Coming soon",
+        status: "Coming Soon",
+        icon: "∧",
+    },
+    {
+        number: "05",
+        title: "Sequences",
+        description:
+            "Understand sequences and how they are represented in mathematical specifications.",
+        duration: "Coming soon",
+        status: "Coming Soon",
+        icon: "→",
+    },
+    {
+        number: "06",
+        title: "Structuring B Specifications",
+        description:
+            "Learn how to structure and organise formal specifications using the B method.",
+        duration: "Coming soon",
+        status: "Coming Soon",
+        icon: "⌘",
+    },
 ];
 ---
 
 <MainLayout
-  title="Formal Methods"
-  pageTitle="Formal Methods"
-  activePage="formal-methods"
+        title="Formal Methods"
+        pageTitle="Formal Methods"
+        activePage="formal-methods"
 >
+    <section class="module-hero">
+        <div class="hero-content">
+            <div class="module-label">MODULE 01</div>
+            <h1>Formal Methods</h1>
+            <p>
+                Learn mathematical techniques for specifying, developing and
+                verifying reliable computer systems.
+            </p>
 
-  <!-- MODULE HERO -->
-  <section class="module-hero">
+            <div class="hero-meta">
+                <span>📚 6 Topics</span>
+                <span>📝 Theory Notes</span>
+                <span>🎯 Exam Preparation</span>
+            </div>
+        </div>
 
-    <div class="hero-content">
+        <div class="hero-decoration">∑</div>
+    </section>
 
-      <span class="hero-label">
-        MODULE 01 · UNIVERSITY STUDIES
-      </span>
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-icon">📖</span>
+            <div>
+                <h3>6</h3>
+                <p>Total Topics</p>
+            </div>
+        </div>
 
-      <h1>Formal Methods<span>.</span></h1>
+        <div class="stat-card">
+            <span class="stat-icon">📄</span>
+            <div>
+                <h3>1</h3>
+                <p>Available Lesson</p>
+            </div>
+        </div>
 
-      <p>
-        Build a strong foundation in mathematical logic,
-        formal reasoning and specification techniques.
-        Explore the topics step by step.
-      </p>
+        <div class="stat-card">
+            <span class="stat-icon">✍️</span>
+            <div>
+                <h3>0</h3>
+                <p>Practice Questions</p>
+            </div>
+        </div>
+    </section>
 
-      <a href="#topics" class="hero-button">
-        Explore Topics <span>→</span>
-      </a>
+    <section class="topics-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">YOUR LEARNING PATH</span>
+                <h2>Course Topics</h2>
+                <p>Follow the topics in order to build your knowledge.</p>
+            </div>
+            <span class="topic-count">06 Topics</span>
+        </div>
 
-    </div>
+        <div class="topics-grid">
+            {topics.map((topic) => (
+                    <article class:list={["topic-card", { "available-card": topic.available }]}>
+                        {topic.available ? (
+                                <a href={topic.href} class="topic-link" aria-label={`Open ${topic.title}`}>
+                                    <div class="topic-top">
+                                        <span class="topic-icon">{topic.icon}</span>
+                                        <span class="topic-number">TOPIC {topic.number}</span>
+                                    </div>
 
-    <div class="hero-symbols" aria-hidden="true">
-      <span class="symbol symbol-one">∑</span>
-      <span class="symbol symbol-two">∀</span>
-      <span class="symbol symbol-three">∴</span>
-      <span class="symbol symbol-four">∩</span>
-    </div>
+                                    <h3>{topic.title}</h3>
+                                    <p>{topic.description}</p>
 
-  </section>
+                                    <div class="topic-footer">
+                                        <span class="status available">{topic.status}</span>
+                                        <span class="open-link">Open lesson →</span>
+                                    </div>
+                                </a>
+                        ) : (
+                                <div class="topic-content">
+                                    <div class="topic-top">
+                                        <span class="topic-icon">{topic.icon}</span>
+                                        <span class="topic-number">TOPIC {topic.number}</span>
+                                    </div>
 
-  <!-- MODULE STATISTICS -->
-  <section class="module-stats">
+                                    <h3>{topic.title}</h3>
+                                    <p>{topic.description}</p>
 
-    <article class="stat-card">
-      <div class="stat-icon blue">▤</div>
-      <div>
-        <span class="stat-label">AVAILABLE TOPICS</span>
-        <strong>08</strong>
-        <small>Topic sections</small>
-      </div>
-    </article>
+                                    <div class="topic-footer">
+                                        <span class="status coming">{topic.status}</span>
+                                        <span class="duration">{topic.duration}</span>
+                                    </div>
+                                </div>
+                        )}
+                    </article>
+            ))}
+        </div>
+    </section>
 
-    <article class="stat-card">
-      <div class="stat-icon purple">✎</div>
-      <div>
-        <span class="stat-label">STUDY NOTES</span>
-        <strong>00</strong>
-        <small>To be added</small>
-      </div>
-    </article>
+    <section class="resources-section">
+        <div class="resource-heading">
+            <span class="resource-icon">🎓</span>
+            <div>
+                <h2>Study Resources</h2>
+                <p>Additional learning materials will be added as we build the module.</p>
+            </div>
+        </div>
 
-    <article class="stat-card">
-      <div class="stat-icon orange">?</div>
-      <div>
-        <span class="stat-label">PRACTICE QUESTIONS</span>
-        <strong>00</strong>
-        <small>To be added</small>
-      </div>
-    </article>
-
-  </section>
-
-  <!-- TOPICS -->
-  <section class="section" id="topics">
-
-    <div class="section-heading">
-
-      <div>
-        <span class="eyebrow">MODULE CONTENT</span>
-        <h2>Explore the topics<span>.</span></h2>
-        <p>
-          Start with the fundamentals and gradually develop
-          your understanding of Formal Methods.
-        </p>
-      </div>
-
-      <span class="section-count">08 TOPICS</span>
-
-    </div>
-
-    <div class="topic-grid">
-
-      {topics.map((topic) => (
-        <article class="topic-card">
-
-          <div class="topic-top">
-
-            <div class={`topic-icon ${topic.color}`}>
-              {topic.icon}
+        <div class="resource-grid">
+            <div class="resource-item">
+                <span>📘</span>
+                <div>
+                    <h4>Lecture Notes</h4>
+                    <p>Topic-by-topic theory explanations</p>
+                </div>
             </div>
 
-            <span class="topic-number">
-              {topic.number}
-            </span>
+            <div class="resource-item">
+                <span>💡</span>
+                <div>
+                    <h4>Practical Examples</h4>
+                    <p>Worked examples and explanations</p>
+                </div>
+            </div>
 
-          </div>
-
-          <h3>{topic.title}</h3>
-
-          <p>{topic.description}</p>
-
-          <div class="topic-footer">
-            <span>Study material coming soon</span>
-            <span>→</span>
-          </div>
-
-        </article>
-      ))}
-
-    </div>
-
-  </section>
-
-  <!-- STUDY RESOURCES -->
-  <section class="study-section">
-
-    <div class="study-content">
-
-      <span class="eyebrow">YOUR STUDY TOOLKIT</span>
-
-      <h2>Prepare for your examinations<span>.</span></h2>
-
-      <p>
-        This module will bring together theory notes,
-        worked examples, practice questions and past papers
-        to support your learning.
-      </p>
-
-      <div class="study-features">
-
-        <div>
-          <span class="feature-icon">▤</span>
-          <span>Theory Notes</span>
+            <div class="resource-item">
+                <span>📝</span>
+                <div>
+                    <h4>Exam Practice</h4>
+                    <p>Questions and model answers</p>
+                </div>
+            </div>
         </div>
-
-        <div>
-          <span class="feature-icon">⌘</span>
-          <span>Practical Examples</span>
-        </div>
-
-        <div>
-          <span class="feature-icon">✎</span>
-          <span>Exam Questions</span>
-        </div>
-
-        <div>
-          <span class="feature-icon">▣</span>
-          <span>Past Papers</span>
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="study-decoration">∑</div>
-
-  </section>
-
+    </section>
 </MainLayout>
 
 <style>
-  /* MODULE HERO */
-
-  .module-hero {
-    min-height: 245px;
-    background: linear-gradient(110deg, #243d79, #485cc1 70%, #7761c8);
-    color: white;
-    border-radius: 17px;
-    padding: 38px 42px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .hero-content {
-    max-width: 570px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-label {
-    color: #d2dcff;
-    font-size: 10px;
-    letter-spacing: 1.4px;
-    font-weight: 800;
-  }
-
-  .module-hero h1 {
-    font-size: clamp(34px, 4vw, 46px);
-    letter-spacing: -1.5px;
-    margin: 18px 0 10px;
-  }
-
-  .module-hero h1 span {
-    color: #b8c7ff;
-  }
-
-  .module-hero p {
-    color: #e0e6ff;
-    font-size: 12px;
-    line-height: 1.8;
-    max-width: 480px;
-  }
-
-  .hero-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-    margin-top: 15px;
-    padding: 12px 16px;
-    background: white;
-    color: #344c9b;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    transition: .2s;
-  }
-
-  .hero-button:hover {
-    transform: translateY(-2px);
-  }
-
-  .hero-symbols {
-    width: 210px;
-    height: 180px;
-    position: relative;
-    flex-shrink: 0;
-  }
-
-  .symbol {
-    position: absolute;
-    color: #ffffff;
-    opacity: .8;
-    font-weight: 700;
-  }
-
-  .symbol-one {
-    font-size: 76px;
-    top: 5px;
-    left: 55px;
-  }
-
-  .symbol-two {
-    font-size: 48px;
-    top: 5px;
-    right: 5px;
-    color: #c3ceff;
-  }
-
-  .symbol-three {
-    font-size: 48px;
-    bottom: 5px;
-    left: 5px;
-    color: #c3ceff;
-  }
-
-  .symbol-four {
-    font-size: 65px;
-    bottom: 5px;
-    right: 25px;
-  }
-
-  /* STATISTICS */
-
-  .module-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 17px;
-    margin: 25px 0 42px;
-  }
-
-  .stat-card {
-    background: white;
-    border: 1px solid #edf0f6;
-    border-radius: 12px;
-    padding: 19px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-
-  .stat-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-  }
-
-  .blue {
-    color: #4269e8;
-    background: #edf1ff;
-  }
-
-  .purple {
-    color: #8a5bd5;
-    background: #f4edff;
-  }
-
-  .orange {
-    color: #df8c3c;
-    background: #fff4e8;
-  }
-
-  .stat-label {
-    display: block;
-    font-size: 9px;
-    letter-spacing: .8px;
-    color: #8994a8;
-    font-weight: 800;
-  }
-
-  .stat-card strong {
-    display: block;
-    font-size: 23px;
-    margin: 5px 0 2px;
-  }
-
-  .stat-card small {
-    font-size: 10px;
-    color: #98a1b1;
-  }
-
-  /* SECTION */
-
-  .section {
-    margin-bottom: 45px;
-  }
-
-  .section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-  }
-
-  .eyebrow {
-    color: #687fe0;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-  }
-
-  .section-heading h2,
-  .study-section h2 {
-    font-size: 23px;
-    margin: 8px 0;
-    letter-spacing: -.5px;
-  }
-
-  .section-heading h2 span,
-  .study-section h2 span {
-    color: #315ce8;
-  }
-
-  .section-heading p {
-    color: #8994a8;
-    font-size: 12px;
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  .section-count {
-    font-size: 10px;
-    color: #69758b;
-    background: #e9edfa;
-    padding: 8px 13px;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
-
-  /* TOPIC CARDS */
-
-  .topic-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 17px;
-  }
-
-  .topic-card {
-    background: white;
-    border: 1px solid #edf0f6;
-    border-radius: 12px;
-    padding: 21px;
-    min-height: 215px;
-    display: flex;
-    flex-direction: column;
-    transition: .2s;
-  }
-
-  .topic-card:hover {
-    transform: translateY(-3px);
-    border-color: #cbd5ff;
-    box-shadow: 0 10px 25px #243d7910;
-  }
-
-  .topic-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .topic-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    font-size: 23px;
-    font-weight: 700;
-  }
-
-  .topic-number {
-    font-size: 12px;
-    color: #cbd5e1;
-    font-weight: 800;
-  }
-
-  .topic-card h3 {
-    font-size: 14px;
-    margin: 16px 0 7px;
-    line-height: 1.5;
-  }
-
-  .topic-card p {
-    color: #8791a3;
-    font-size: 11px;
-    line-height: 1.7;
-    margin: 0 0 17px;
-  }
-
-  .topic-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid #edf0f5;
-    padding-top: 12px;
-    margin-top: auto;
-    color: #315ce8;
-    font-size: 10px;
-    font-weight: 700;
-  }
-
-  /* STUDY RESOURCES */
-
-  .study-section {
-    background: #edf1ff;
-    border-radius: 15px;
-    padding: 32px;
-    margin: 40px 0 30px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .study-content {
-    max-width: 650px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .study-section p {
-    color: #68758c;
-    font-size: 12px;
-    line-height: 1.9;
-  }
-
-  .study-features {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-    margin-top: 22px;
-  }
-
-  .study-features div {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #43516a;
-  }
-
-  .feature-icon {
-    width: 31px;
-    height: 31px;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    background: white;
-    color: #4269e8;
-    font-size: 16px;
-  }
-
-  .study-decoration {
-    position: absolute;
-    right: 35px;
-    top: -20px;
-    font-size: 180px;
-    font-weight: 900;
-    color: #315ce8;
-    opacity: .06;
-  }
-
-  /* DARK MODE */
-
-  :global(html[data-theme="dark"]) .stat-card,
-  :global(html[data-theme="dark"]) .topic-card {
-    background: #172236;
-    border-color: #293750;
-  }
-
-  :global(html[data-theme="dark"]) .stat-card strong,
-  :global(html[data-theme="dark"]) .topic-card h3,
-  :global(html[data-theme="dark"]) .section-heading h2 {
-    color: #e5eaf5;
-  }
-
-  :global(html[data-theme="dark"]) .stat-label,
-  :global(html[data-theme="dark"]) .stat-card small,
-  :global(html[data-theme="dark"]) .topic-card p {
-    color: #a3afc2;
-  }
-
-  :global(html[data-theme="dark"]) .topic-number {
-    color: #8290a8;
-  }
-
-  :global(html[data-theme="dark"]) .topic-footer {
-    border-color: #293750;
-  }
-
-  :global(html[data-theme="dark"]) .section-heading p {
-    color: #a3afc2;
-  }
-
-  :global(html[data-theme="dark"]) .section-count {
-    background: #26375d;
-    color: #cbd5e1;
-  }
-
-  :global(html[data-theme="dark"]) .study-section {
-    background: #172744;
-  }
-
-  :global(html[data-theme="dark"]) .study-section h2 {
-    color: #e5eaf5;
-  }
-
-  :global(html[data-theme="dark"]) .study-section p {
-    color: #a3afc2;
-  }
-
-  :global(html[data-theme="dark"]) .study-features div {
-    color: #d4dced;
-  }
-
-  :global(html[data-theme="dark"]) .feature-icon {
-    background: #26375d;
-    color: #a8b8ff;
-  }
-
-  /* RESPONSIVE */
-
-  @media (max-width: 1150px) {
     .module-hero {
-      padding: 32px;
-    }
-  }
-
-  @media (max-width: 850px) {
-    .hero-symbols {
-      transform: scale(.8);
-    }
-  }
-
-  @media (max-width: 760px) {
-    .module-hero {
-      padding: 28px 23px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 230px;
+        padding: 38px 42px;
+        border-radius: 22px;
+        color: white;
+        background: linear-gradient(120deg, #4338ca, #6366f1, #818cf8);
     }
 
-    .hero-symbols {
-      display: none;
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 650px;
     }
 
-    .module-stats {
-      grid-template-columns: 1fr;
+    .module-label,
+    .section-label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
     }
 
-    .topic-grid {
-      grid-template-columns: 1fr;
+    .module-label {
+        opacity: 0.8;
+        margin-bottom: 12px;
+    }
+
+    .module-hero h1 {
+        font-size: clamp(30px, 4vw, 42px);
+        margin: 0 0 12px;
+    }
+
+    .module-hero p {
+        max-width: 570px;
+        line-height: 1.7;
+        color: #e0e7ff;
+        margin: 0;
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 24px;
+        font-size: 12px;
+        color: #eef2ff;
+    }
+
+    .hero-decoration {
+        position: absolute;
+        right: 55px;
+        top: 5px;
+        font-size: 190px;
+        font-weight: 800;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.12);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin: 25px 0 38px;
+    }
+
+    .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+        background: var(--card-bg, #fff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 16px;
+    }
+
+    .stat-icon {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: #eef2ff;
+        font-size: 21px;
+    }
+
+    .stat-card h3 {
+        margin: 0;
+        font-size: 24px;
+        color: var(--text-primary, #172033);
+    }
+
+    .stat-card p {
+        margin: 3px 0 0;
+        color: var(--text-secondary, #64748b);
+        font-size: 12px;
     }
 
     .section-heading {
-      align-items: flex-start;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 20px;
     }
 
-    .study-section {
-      padding: 25px;
+    .section-label {
+        color: #6366f1;
     }
 
-    .study-decoration {
-      right: 5px;
+    .section-heading h2 {
+        margin: 7px 0;
+        font-size: 25px;
+        color: var(--text-primary, #172033);
     }
-  }
 
-  @media (max-width: 420px) {
-    .study-features {
-      grid-template-columns: 1fr;
+    .section-heading p {
+        margin: 0;
+        color: var(--text-secondary, #64748b);
+        font-size: 13px;
     }
-  }
+
+    .topic-count {
+        color: var(--text-secondary, #64748b);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .topic-card {
+        background: var(--card-bg, #fff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 17px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .topic-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    }
+
+    .topic-link,
+    .topic-content {
+        display: block;
+        height: 100%;
+        padding: 23px;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .topic-link:focus-visible {
+        outline: 3px solid #818cf8;
+        outline-offset: 4px;
+        border-radius: 14px;
+    }
+
+    .topic-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .topic-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: #eef2ff;
+        color: #4f46e5;
+        font-size: 22px;
+    }
+
+    .topic-number {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: var(--text-secondary, #64748b);
+    }
+
+    .topic-card h3 {
+        margin: 0 0 10px;
+        font-size: 17px;
+        color: var(--text-primary, #172033);
+    }
+
+    .topic-card p {
+        min-height: 44px;
+        margin: 0;
+        color: var(--text-secondary, #64748b);
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .topic-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-color, #e5e7eb);
+    }
+
+    .status {
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .status.available {
+        color: #059669;
+    }
+
+    .status.coming {
+        color: #d97706;
+    }
+
+    .open-link {
+        color: #6366f1;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .duration {
+        color: var(--text-secondary, #64748b);
+        font-size: 11px;
+    }
+
+    .resources-section {
+        margin-top: 38px;
+        padding: 25px;
+        border-radius: 18px;
+        background: var(--card-bg, #fff);
+        border: 1px solid var(--border-color, #e5e7eb);
+    }
+
+    .resource-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 23px;
+    }
+
+    .resource-icon {
+        display: grid;
+        place-items: center;
+        width: 45px;
+        height: 45px;
+        border-radius: 13px;
+        background: #eef2ff;
+        font-size: 22px;
+    }
+
+    .resource-heading h2 {
+        margin: 0 0 5px;
+        color: var(--text-primary, #172033);
+        font-size: 18px;
+    }
+
+    .resource-heading p {
+        margin: 0;
+        color: var(--text-secondary, #64748b);
+        font-size: 12px;
+    }
+
+    .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .resource-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .resource-item > span {
+        font-size: 22px;
+    }
+
+    .resource-item h4 {
+        margin: 0 0 4px;
+        color: var(--text-primary, #172033);
+        font-size: 13px;
+    }
+
+    .resource-item p {
+        margin: 0;
+        color: var(--text-secondary, #64748b);
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    :global(html[data-theme="dark"]) .stat-card,
+    :global(html[data-theme="dark"]) .topic-card,
+    :global(html[data-theme="dark"]) .resources-section {
+        background: #182235;
+        border-color: #2d3a50;
+    }
+
+    :global(html[data-theme="dark"]) .stat-card h3,
+    :global(html[data-theme="dark"]) .section-heading h2,
+    :global(html[data-theme="dark"]) .topic-card h3,
+    :global(html[data-theme="dark"]) .resource-heading h2,
+    :global(html[data-theme="dark"]) .resource-item h4 {
+        color: #f1f5f9;
+    }
+
+    :global(html[data-theme="dark"]) .stat-icon,
+    :global(html[data-theme="dark"]) .topic-icon,
+    :global(html[data-theme="dark"]) .resource-icon {
+        background: #293653;
+        color: #a5b4fc;
+    }
+
+    @media (max-width: 800px) {
+        .resource-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .module-hero {
+            padding: 28px 24px;
+        }
+
+        .hero-decoration {
+            right: 10px;
+            font-size: 130px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .topics-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-heading {
+            align-items: start;
+        }
+    }
+
+
+    /* Dark mode text visibility */
+    :global(html[data-theme="dark"]) .stat-card h3,
+    :global(html[data-theme="dark"]) .section-heading h2,
+    :global(html[data-theme="dark"]) .topic-card h3,
+    :global(html[data-theme="dark"]) .resource-heading h2,
+    :global(html[data-theme="dark"]) .resource-item h4 {
+        color: #f1f5f9;
+    }
+
+    /* Small text and descriptions */
+    :global(html[data-theme="dark"]) .stat-card p,
+    :global(html[data-theme="dark"]) .section-heading p,
+    :global(html[data-theme="dark"]) .topic-card p,
+    :global(html[data-theme="dark"]) .topic-number,
+    :global(html[data-theme="dark"]) .topic-count,
+    :global(html[data-theme="dark"]) .resource-heading p,
+    :global(html[data-theme="dark"]) .resource-item p,
+    :global(html[data-theme="dark"]) .duration {
+        color: #cbd5e1;
+    }
+
+    /* Labels and status text */
+    :global(html[data-theme="dark"]) .section-label,
+    :global(html[data-theme="dark"]) .open-link {
+        color: #a5b4fc;
+    }
+
+    :global(html[data-theme="dark"]) .status.available {
+        color: #6ee7b7;
+    }
+
+    :global(html[data-theme="dark"]) .status.coming {
+        color: #fcd34d;
+    }
+
+    /* Cards and backgrounds */
+    :global(html[data-theme="dark"]) .stat-card,
+    :global(html[data-theme="dark"]) .topic-card,
+    :global(html[data-theme="dark"]) .resources-section {
+        background: #182235;
+        border-color: #2d3a50;
+    }
+
+    /* Icons */
+    :global(html[data-theme="dark"]) .stat-icon,
+    :global(html[data-theme="dark"]) .topic-icon,
+    :global(html[data-theme="dark"]) .resource-icon {
+        background: #293653;
+        color: #a5b4fc;
+    }
+
 </style>

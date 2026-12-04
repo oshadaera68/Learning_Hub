@@ -1,0 +1,201 @@
+
+---
+const {
+    title = "Coming Soon",
+    description = "Study materials are currently being prepared.",
+    moduleNumber = "MODULE",
+    accent = "blue",
+    symbol = "✦"
+} = Astro.props;
+---
+
+<section class={`coming-page ${accent}`}>
+
+    <div class="coming-content">
+
+        <span class="module-label">{moduleNumber} · UNIVERSITY STUDIES</span>
+
+        <div class="coming-icon">{symbol}</div>
+
+        <span class="status">CONTENT IN PROGRESS</span>
+
+        <h1>
+            {title}<span>.</span>
+        </h1>
+
+        <p>{description}</p>
+
+        <div class="progress-message">
+            <span class="progress-dot"></span>
+            Study materials are being organised.
+        </div>
+
+        <a href="/" class="back-button">
+            <span>←</span> Back to Dashboard
+        </a>
+
+    </div>
+
+    <div class="decoration" aria-hidden="true">
+        {symbol}
+    </div>
+
+</section>
+
+<style>
+    .coming-page {
+        min-height: 510px;
+        border-radius: 17px;
+        padding: 55px 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .coming-page.blue {
+        background: linear-gradient(135deg, #eaf1ff, #f4efff);
+        --accent-color: #536ee8;
+        --accent-light: #dce5ff;
+    }
+
+    .coming-page.purple {
+        background: linear-gradient(135deg, #f0eaff, #e9f2ff);
+        --accent-color: #8058d7;
+        --accent-light: #e3d9ff;
+    }
+
+    .coming-content {
+        max-width: 570px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .module-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: var(--accent-color);
+    }
+
+    .coming-icon {
+        width: 85px;
+        height: 85px;
+        display: grid;
+        place-items: center;
+        margin: 25px auto;
+        border-radius: 23px;
+        background: white;
+        color: var(--accent-color);
+        font-size: 39px;
+        box-shadow: 0 10px 30px #263c6712;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 30px;
+        background: var(--accent-light);
+        color: var(--accent-color);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .coming-content h1 {
+        font-size: clamp(30px, 5vw, 43px);
+        letter-spacing: -1.5px;
+        margin: 18px 0 12px;
+    }
+
+    .coming-content h1 span {
+        color: var(--accent-color);
+    }
+
+    .coming-content p {
+        color: #758198;
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .progress-message {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin: 25px 0;
+        color: #758198;
+        font-size: 11px;
+    }
+
+    .progress-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent-color);
+        border-radius: 50%;
+    }
+
+    .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border-radius: 9px;
+        background: var(--accent-color);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .back-button:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+    }
+
+    .decoration {
+        position: absolute;
+        right: 35px;
+        bottom: -100px;
+        font-size: 300px;
+        font-weight: 900;
+        color: var(--accent-color);
+        opacity: .045;
+        pointer-events: none;
+    }
+
+    /* DARK MODE */
+
+    :global(html[data-theme="dark"]) .coming-page.blue,
+    :global(html[data-theme="dark"]) .coming-page.purple {
+        background: linear-gradient(135deg, #172744, #20243e);
+    }
+
+    :global(html[data-theme="dark"]) .coming-icon {
+        background: #263750;
+    }
+
+    :global(html[data-theme="dark"]) .coming-content h1 {
+        color: #e5eaf5;
+    }
+
+    :global(html[data-theme="dark"]) .coming-content p,
+    :global(html[data-theme="dark"]) .progress-message {
+        color: #a3afc2;
+    }
+
+    @media (max-width: 600px) {
+        .coming-page {
+            min-height: 450px;
+            padding: 35px 20px;
+        }
+
+        .decoration {
+            right: 0;
+            font-size: 200px;
+        }
+    }
+</style>

@@ -1,0 +1,175 @@
+---
+import MainLayout from "../../../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+        title="Introduction to Formal Methods"
+        pageTitle="Introduction to Formal Methods"
+        activePage="formal-methods"
+>
+    <section class="lesson-header">
+        <a href="/modules/formal-methods/" class="back-link">
+            ← Back to Formal Methods
+        </a>
+
+        <div class="lesson-label">FORMAL METHODS · TOPIC 01</div>
+
+        <h1>Introduction to Formal Methods</h1>
+
+        <p>
+            Learn the fundamental concepts of formal methods and how mathematical
+            techniques are used to specify and verify computer systems.
+        </p>
+    </section>
+
+    <section class="lesson-content">
+        <div class="content-card">
+            <h2>1. Learning Objectives</h2>
+            <p>After studying this lesson, you should be able to:</p>
+            <ul>
+                <li>Define formal methods.</li>
+                <li>Explain why formal methods are important in software development.</li>
+                <li>Identify the main stages of formal specification.</li>
+                <li>Understand the difference between formal and informal methods.</li>
+            </ul>
+        </div>
+
+        <div class="content-card">
+            <h2>2. What are Formal Methods?</h2>
+            <p>
+                Formal methods are mathematical techniques used to specify, develop
+                and verify computer systems. They provide a precise way to describe
+                how a system should behave.
+            </p>
+            <p>
+                Unlike ordinary natural-language descriptions, formal specifications
+                use mathematical notation and logic to reduce ambiguity.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h2>3. Why are Formal Methods Important?</h2>
+            <ul>
+                <li>Reduce ambiguity in system requirements.</li>
+                <li>Help identify errors during system design.</li>
+                <li>Improve software reliability and correctness.</li>
+                <li>Support mathematical verification of system behaviour.</li>
+            </ul>
+        </div>
+
+        <div class="content-card">
+            <h2>4. Key Takeaway</h2>
+            <p>
+                Formal methods use mathematics and logic to describe and reason about
+                computer systems precisely, helping developers build more reliable
+                software.
+            </p>
+        </div>
+    </section>
+</MainLayout>
+
+<style>
+    .lesson-header {
+        margin-bottom: 28px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: var(--accent, #6366f1);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .lesson-label {
+        color: #6366f1;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+    }
+
+    .lesson-header h1 {
+        font-size: clamp(28px, 4vw, 40px);
+        margin: 0 0 12px;
+        color: var(--text-primary, #172033);
+    }
+
+    .lesson-header p {
+        max-width: 720px;
+        line-height: 1.8;
+        color: var(--text-secondary, #64748b);
+    }
+
+    .lesson-content {
+        display: grid;
+        gap: 18px;
+        max-width: 900px;
+    }
+
+    .content-card {
+        background: var(--card-bg, #fff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 16px;
+        padding: 26px;
+    }
+
+    .content-card h2 {
+        margin: 0 0 16px;
+        font-size: 20px;
+        color: var(--text-primary, #172033);
+    }
+
+    .content-card p,
+    .content-card li {
+        color: var(--text-secondary, #64748b);
+        line-height: 1.8;
+    }
+
+    .content-card ul {
+        padding-left: 22px;
+    }
+
+    .content-card li {
+        margin-bottom: 8px;
+    }
+
+    :global(html[data-theme="dark"]) .lesson-header h1 {
+        color: #f1f5f9;
+    }
+
+    :global(html[data-theme="dark"]) .content-card {
+        background: #182235;
+        border-color: #2d3a50;
+    }
+
+    :global(html[data-theme="dark"]) .content-card h2 {
+        color: #f1f5f9;
+    }
+
+    /* Dark mode */
+    :global(html[data-theme="dark"]) .lesson-header h1,
+    :global(html[data-theme="dark"]) .content-card h2 {
+        color: #f1f5f9;
+    }
+
+    :global(html[data-theme="dark"]) .lesson-header p,
+    :global(html[data-theme="dark"]) .content-card p,
+    :global(html[data-theme="dark"]) .content-card li {
+        color: #cbd5e1;
+    }
+
+    :global(html[data-theme="dark"]) .lesson-label {
+        color: #a5b4fc;
+    }
+
+    :global(html[data-theme="dark"]) .back-link {
+        color: #a5b4fc;
+    }
+
+    :global(html[data-theme="dark"]) .content-card {
+        background: #182235;
+        border-color: #2d3a50;
+    }
+
+</style>
